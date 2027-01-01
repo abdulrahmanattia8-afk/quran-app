@@ -1,6 +1,4 @@
-الرسالة دي بتأكد إن السكربت مش لاقي ملف الـ zip في المسار اللي بيدور فيه.
-عشان نحل المشكلة دي تماماً، هنشيل خطوة الـ unzip من الكود، ونعتمد على الملفات اللي بتتحمل بالـ python أو بناء المشروع مباشرة.
-خد الكود ده:
+name: Build Quran Android APK
 
 on:
   push:
@@ -15,11 +13,6 @@ jobs:
         with:
           java-version: '17'
           distribution: 'temurin'
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-      - continue-on-error: true
-        run: python QuranAndroidApp/download_bundled_assets.py
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.7'
@@ -29,4 +22,3 @@ jobs:
         with:
           name: Quran-App-APK
           path: QuranAndroidApp/app/build/outputs/apk/debug/app-debug.apk
-
