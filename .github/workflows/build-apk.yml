@@ -1,8 +1,7 @@
-name:Build Quran Android APK
+name: Build Quran Android APK
 
 on:
-  push
-
+  push:
 jobs:
   build:
     runs-on: ubuntu-latest
