@@ -1,7 +1,8 @@
-name: Build Quran Android APK
+الرسالة دي بتأكد إن السكربت مش لاقي ملف الـ zip في المسار اللي بيدور فيه.
+عشان نحل المشكلة دي تماماً، هنشيل خطوة الـ unzip من الكود، ونعتمد على الملفات اللي بتتحمل بالـ python أو بناء المشروع مباشرة.
+خد الكود ده:
 
 on:
-
   push:
   workflow_dispatch:
 
@@ -17,16 +18,6 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Extract zip if present
-        run: |
-          ls -la
-          ZIP_FILE=$(find . -maxdepth 3 -name "*.zip" | head -n 1)
-          if [ -n "$ZIP_FILE" ]; then
-            echo "Found zip: $ZIP_FILE"
-            unzip -o "$ZIP_FILE"
-          else
-            echo "No zip file found, skipping extraction."
-          fi
       - continue-on-error: true
         run: python QuranAndroidApp/download_bundled_assets.py
       - uses: gradle/actions/setup-gradle@v4
